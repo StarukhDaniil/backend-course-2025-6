@@ -199,7 +199,8 @@ app.get('/inventory/:id/photo', (req, res) => {
      * #swagger.parameters['id'] = { description: 'Унікальний ідентифікатор інвентаризованої речі.', type: 'integer', required: true }
      */
     const id = parseInt(req.params.id);
-    const filePath = path.join(options.cache, `${id}.jpeg`);
+    const filePath = path.join(process.cwd(), options.cache, `${id}.jpeg`);
+    console.log(filePath);
 
     // Перевірка, чи існує файл фото
     if (fs.existsSync(filePath)) {
@@ -326,7 +327,7 @@ const swaggerOptions = {
         ],
     },
     // Сканує файли для JSDoc-коментарів (як ті, що ми додали вище)
-    apis: ['./server.js'], // Переконайтеся, що це правильна назва файлу
+    apis: ['./main.js'], // Переконайтеся, що це правильна назва файлу
 };
 
 const swaggerSpec = swaggerJsdoc(swaggerOptions);
